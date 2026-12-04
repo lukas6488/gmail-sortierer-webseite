@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gmail-Sortierer</title>
+<style>
+  :root {
+    --hintergrund: #fbfaf8;
+    --text: #23211e;
+    --gedaempft: #6b6660;
+    --linie: #e2ddd6;
+    --akzent: #8a5a2b;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --hintergrund: #161513;
+      --text: #e8e4de;
+      --gedaempft: #9c958c;
+      --linie: #322f2b;
+      --akzent: #d09a5f;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 64px 16px 96px;
+    background: var(--hintergrund);
+    color: var(--text);
+    font: 17px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  main { max-width: 34rem; margin: 0 auto; }
+  h1 { font-size: 1.9rem; line-height: 1.2; margin: 0 0 .3rem; letter-spacing: -.02em; }
+  .unterzeile { color: var(--gedaempft); margin: 0 0 2.5rem; }
+  h2 { font-size: 1.05rem; margin: 2.5rem 0 .7rem; letter-spacing: .02em; text-transform: uppercase; color: var(--gedaempft); font-weight: 600; }
+  p { margin: 0 0 1rem; }
+  ul { margin: 0 0 1rem; padding-left: 1.2rem; }
+  li { margin-bottom: .4rem; }
+  a { color: var(--akzent); }
+  .kasten { border: 1px solid var(--linie); border-radius: 10px; padding: 1.1rem 1.3rem; margin: 1.5rem 0; background: color-mix(in srgb, var(--hintergrund) 92%, var(--text)); }
+  footer { margin-top: 3.5rem; padding-top: 1.2rem; border-top: 1px solid var(--linie); color: var(--gedaempft); font-size: .9rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Gmail-Sortierer</h1>
+  <p class="unterzeile">Ein privates Werkzeug, das ein einzelnes Postfach aufräumt.</p>
+
+  <p>
+    Der Gmail-Sortierer sieht einmal täglich nach, welche Mails neu im Postfach
+    liegen, stuft sie ein und räumt entsprechend auf: Werbung wandert ins
+    Archiv, Wichtiges bleibt liegen. Die Einstufung übernimmt ein
+    Sprachmodell von Anthropic.
+  </p>
+
+  <div class="kasten">
+    <strong>Diese Anwendung ist nicht öffentlich nutzbar.</strong>
+    Sie läuft für genau ein Postfach — das ihres Entwicklers. Es gibt keine
+    Registrierung und kein Benutzerkonto.
+  </div>
+
+  <h2>Was er tut</h2>
+  <ul>
+    <li>Absender, Betreff und die Vorschauzeile jeder neuen Mail lesen</li>
+    <li>daraus eine von vier Einstufungen ableiten: wichtig, normal, Werbung, Spam</li>
+    <li>ein Label vergeben und Werbung aus dem Posteingang archivieren</li>
+    <li>Spam in den Papierkorb legen, wo er 30 Tage lang zurückholbar bleibt</li>
+  </ul>
+
+  <h2>Was er nicht tut</h2>
+  <ul>
+    <li>Mails endgültig löschen — die erteilte Berechtigung lässt das nicht zu</li>
+    <li>Mailtexte oder Anhänge lesen</li>
+    <li>Mails versenden, beantworten oder weiterleiten</li>
+    <li>Daten speichern, die über die Labels im Postfach hinausgehen</li>
+  </ul>
+
+  <h2>Technik</h2>
+  <p>
+    TypeScript auf <a href="https://trigger.dev">Trigger.dev</a>, Gmail-API,
+    Claude von Anthropic. Der Quelltext ist nicht öffentlich.
+  </p>
+
+  <footer>
+    <a href="datenschutz.html">Datenschutzerklärung</a><br>
+    Kontakt: siehe Datenschutzerklärung
+  </footer>
+</main>
+</body>
+</html>
